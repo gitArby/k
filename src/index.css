@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-blush-50: #fff9fb;
+  --color-blush-100: #fdf1f6;
+  --color-blush-200: #fbe2ec;
+  --color-blush-300: #f6c7da;
+  --color-blush-400: #ee9ec0;
+  --color-blush-500: #df699b;
+  --color-blush-600: #c7417b;
+  --color-blush-700: #a32b60;
+  --color-wine-900: #3d1828;
+  --color-wine-950: #240915;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #fff9fb;
+    color: #3d1828;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(251, 214, 229, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 88% 14%, rgba(253, 226, 237, 0.65) 0%, transparent 40%),
+      radial-gradient(circle at 50% 48%, rgba(255, 240, 246, 0.7) 0%, transparent 55%),
+      radial-gradient(circle at 15% 86%, rgba(249, 212, 228, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 85% 92%, rgba(252, 220, 234, 0.5) 0%, transparent 42%);
+    background-attachment: fixed;
+  }
+}
+
+/* Jemné plující pozadí (lilie & srdíčka) */
+@keyframes floatDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(14px, -22px, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(-10px, -42px, 0) rotate(-4deg);
+  }
+  75% {
+    transform: translate3d(12px, -20px, 0) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-6px);
+  }
+}
+
+@keyframes eqWave {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-float-drift {
+  animation: floatDrift var(--drift-duration, 18s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 8s ease-in-out infinite;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eqWave var(--eq-speed, 0.9s) ease-in-out infinite;
+  animation-delay: var(--eq-delay, 0s);
+}
+
+/* Skleněná růžovo-bílá karta */
+.glass-rose {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 245, 249, 0.74) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(235, 165, 193, 0.34);
+  box-shadow:
+    0 12px 34px -12px rgba(176, 62, 108, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Polaroid stín */
+.polaroid-shadow {
+  box-shadow:
+    0 10px 28px -8px rgba(132, 42, 79, 0.18),
+    0 2px 6px rgba(132, 42, 79, 0.08);
+}
+
+.polaroid-shadow-hover {
+  box-shadow:
+    0 24px 48px -12px rgba(154, 42, 88, 0.28),
+    0 8px 18px -4px rgba(154, 42, 88, 0.14);
+}
+
+/* Jemná textura dopisního papíru */
+.letter-paper {
+  background:
+    radial-gradient(circle at top right, rgba(251, 224, 236, 0.38), transparent 48%),
+    radial-gradient(circle at bottom left, rgba(253, 236, 243, 0.45), transparent 52%),
+    linear-gradient(180deg, #fffdfd 0%, #fff8fa 100%);
+}
+
+/* Respektování preferencí omezeného pohybu */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-drift,
+  .animate-gentle-sway,
+  .animate-eq-bar {
+    animation: none !important;
+  }
+}
