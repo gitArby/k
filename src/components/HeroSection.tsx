@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
-import { ANNIVERSARY_START, HERO_CONTENT } from '../data';
+import { ChevronDown, Sparkles } from 'lucide-react';
+import { ANNIVERSARY_START, HERO_CONTENT, KISS_SHOWER_CONTENT } from '../data';
 import { LilyBloom, LilyCornerSprig, RomanticHeart } from './BotanicalMotifs';
+
+interface HeroSectionProps {
+  onSendKiss: () => void;
+  kissCount: number;
+}
 
 interface ElapsedTime {
   days: number;
@@ -38,7 +43,7 @@ function czechPlural(value: number, one: string, few: string, many: string): str
   return many;
 }
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onSendKiss, kissCount }) => {
   const [elapsed, setElapsed] = useState<ElapsedTime>(() => calculateElapsed());
 
   useEffect(() => {
@@ -176,6 +181,35 @@ export const HeroSection: React.FC = () => {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c93674]" />
             </span>
             <span>{HERO_CONTENT.counterLiveLabel}</span>
+          </div>
+
+          {/* Tlačítko Poslat pusu + déšť lilií a srdíček */}
+          <div className="mt-7 flex flex-col items-center gap-2">
+            <motion.button
+              type="button"
+              onClick={onSendKiss}
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              className="group cursor-pointer inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#d84882] via-[#e6699b] to-[#cf3976] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(207,57,118,0.5)] ring-4 ring-white/75 transition-all hover:brightness-105 focus-visible:outline-none focus-visible:ring-[#c7417b]"
+            >
+              <RomanticHeart
+                variant="white"
+                className="h-4 w-4 transition-transform duration-300 group-hover:scale-125"
+              />
+              <span>{KISS_SHOWER_CONTENT.buttonLabel}</span>
+              <Sparkles className="h-4 w-4 opacity-90" />
+            </motion.button>
+
+            {kissCount > 0 && (
+              <motion.span
+                key={kissCount}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-xs font-medium text-[#9f3d68]"
+              >
+                {KISS_SHOWER_CONTENT.counterLabel}: {kissCount} 💋
+              </motion.span>
+            )}
           </div>
         </motion.section>
 

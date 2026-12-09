@@ -5,6 +5,14 @@
 
 export type ClassicCouponIcon = 'film' | 'utensils' | 'crown';
 export type SpicyCouponIcon = 'flame' | 'sparkles' | 'moon' | 'heart';
+export type BucketItemIcon = 'plane' | 'home' | 'compass';
+
+export interface BucketListItem {
+  id: string;
+  title: string;
+  note: string;
+  icon: BucketItemIcon;
+}
 
 export interface PhotoItem {
   id: number;
@@ -64,19 +72,60 @@ export const GALLERY_CONTENT = {
   subtitle: 'Dvanáct malých střípků z našeho prvního společného roku. Klikni na fotku pro zvětšení.',
 } as const;
 
+export const KISS_SHOWER_CONTENT = {
+  buttonLabel: 'Poslat Adámkovi pusu',
+  footerButtonLabel: 'Poslat ještě jednu pusu',
+  counterLabel: 'Poslaných pusinek',
+  messages: [
+    'Pusa doručena přímo k Adámkovi 💋',
+    'Adámek tě v duchu pevně objímá 🤍',
+    'Posílám jednu ještě větší zpátky, Týnko 🌸',
+    'Tvoje pusa je ten nejkrásnější dárek ❤️',
+    'Miluju tě čím dál víc, sluníčko moje ✨',
+  ],
+} as const;
+
+export const BUCKET_LIST_CONTENT = {
+  eyebrow: 'Co nás čeká dál',
+  title: 'Náš malý bucket list',
+  subtitle: 'Pár snů, které si spolu chci splnit.',
+  pendingLabel: 'Čeká na nás',
+  doneLabel: 'Splněno',
+  items: [
+    {
+      id: 'bucket-japan',
+      title: 'Japonsko',
+      note: 'Tokio, rozkvetlé sakury, dobrý ramen a naše společné dobrodružství.',
+      icon: 'plane',
+    },
+    {
+      id: 'bucket-home',
+      title: 'Společné bydlení',
+      note: 'Náš vlastní útulný domov, společná rána a večery jen pro nás dva.',
+      icon: 'home',
+    },
+    {
+      id: 'bucket-mystery',
+      title: 'Mystery výlet',
+      note: 'Tajné místo a překvapení, které odhalím až těsně před odjezdem.',
+      icon: 'compass',
+    },
+  ] as BucketListItem[],
+} as const;
+
 export const PHOTOS: PhotoItem[] = [
-  { id: 1, src: './images/photo-1.webp', alt: 'Naše vzpomínka 1', rotation: -2.6 },
-  { id: 2, src: './images/photo-2.webp', alt: 'Naše vzpomínka 2', rotation: 2.1 },
-  { id: 3, src: './images/photo-3.webp', alt: 'Naše vzpomínka 3', rotation: -1.7 },
-  { id: 4, src: './images/photo-4.webp', alt: 'Naše vzpomínka 4', rotation: 2.7 },
-  { id: 5, src: './images/photo-5.webp', alt: 'Naše vzpomínka 5', rotation: -2.3 },
-  { id: 6, src: './images/photo-6.webp', alt: 'Naše vzpomínka 6', rotation: 1.5 },
-  { id: 7, src: './images/photo-7.webp', alt: 'Naše vzpomínka 7', rotation: 2.4 },
-  { id: 8, src: './images/photo-8.webp', alt: 'Naše vzpomínka 8', rotation: -2.8 },
-  { id: 9, src: './images/photo-9.webp', alt: 'Naše vzpomínka 9', rotation: 1.9 },
-  { id: 10, src: './images/photo-10.webp', alt: 'Naše vzpomínka 10', rotation: -1.5 },
-  { id: 11, src: './images/photo-11.webp', alt: 'Naše vzpomínka 11', rotation: 2.5 },
-  { id: 12, src: './images/photo-12.webp', alt: 'Naše vzpomínka 12', rotation: -2.1 },
+  { id: 1, src: './images/photo-9.webp', alt: 'Naše vzpomínka 1', rotation: -2.6 },
+  { id: 2, src: './images/photo-10.webp', alt: 'Naše vzpomínka 2', rotation: 2.1 },
+  { id: 3, src: './images/photo-11.webp', alt: 'Naše vzpomínka 3', rotation: -1.7 },
+  { id: 4, src: './images/photo-12.webp', alt: 'Naše vzpomínka 4', rotation: 2.7 },
+  { id: 5, src: './images/photo-1.webp', alt: 'Naše vzpomínka 5', rotation: -2.3 },
+  { id: 6, src: './images/photo-2.webp', alt: 'Naše vzpomínka 6', rotation: 1.5 },
+  { id: 7, src: './images/photo-3.webp', alt: 'Naše vzpomínka 7', rotation: 2.4 },
+  { id: 8, src: './images/photo-4.webp', alt: 'Naše vzpomínka 8', rotation: -2.8 },
+  { id: 9, src: './images/photo-5.webp', alt: 'Naše vzpomínka 9', rotation: 1.9 },
+  { id: 10, src: './images/photo-6.webp', alt: 'Naše vzpomínka 10', rotation: -1.5 },
+  { id: 11, src: './images/photo-8.webp', alt: 'Naše vzpomínka 11', rotation: 2.5 },
+  { id: 12, src: './images/photo-7.webp', alt: 'Naše vzpomínka 12', rotation: -2.1 },
 ];
 
 export const COUPONS_SECTION_CONTENT = {
@@ -170,15 +219,14 @@ export const LETTER_CONTENT = {
   envelopeHint: 'Klikni na pečeť a otevři dopis',
   closeButton: 'Zavřít zpět do obálky',
   dateLabel: '10. prosince 2026',
-  salutation: 'Moje nejdražší Týnko,',
+  salutation: 'Ahoj Týnko,',
 
   // SEM NAPIŠ SVŮJ DOPIS PRO TÝNKU
   // Každý řetězec v poli `paragraphs` je jeden odstavec dopisu.
   paragraphs: [
-    'Tenhle rok s tebou utekl jako ten nejkrásnější sen, ze kterého se nikdy nechci probudit. Od 10. prosince, kdy jsme začali psát náš příběh, se můj svět změnil k nepoznání — stal se barevnějším, klidnějším a plným lásky, o které jsem dřív ani netušil, že existuje.',
-    'Miluju tvůj úsměv, tvůj smích, to jak se ke mně tulíš, i všechny ty malé obyčejné chvíle, které jsou s tebou úplně neobyčejné. Děkuju ti za každou zprávu, každé objetí, trpělivost i něhu, kterou mi každý den dáváš.',
-    'Sem si můžeš dopsat přesně ta svá slova, která chceš Týnce říct k vašemu prvnímu výročí — třeba vaši oblíbenou vzpomínku, to, za co jsi jí nejvíc vděčný, a na co se spolu těšíte v dalším roce.',
-    'Těším se na všechny další roky, výlety, večery i společné sny, které máme před sebou. Děkuju, že jsi právě ty moje.',
+    '10. 12. budeme spolu jeden celý rok. Byl to ten nejkrásnější rok mého života, moc jsem si ho s tebou užil — i přes to všechno špatné to bylo moc krásné. Pamatuju si náš každý první moment.',
+    'Uteklo to moc rychle a doufám, že se naše kroky budou posouvat dál a dál a časem spolu budeme ještě déle než teď.',
+    'Znamenáš pro mě fakt moc, vážím si tě a jsi fakt sluníčko v mém životě. Těším se na všechno další, co spolu máme před sebou, a děkuju, že jsi právě se mnou.',
   ],
 
   closing: 'Miluju tě nejvíc na světě,',
